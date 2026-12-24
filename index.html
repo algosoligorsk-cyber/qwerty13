@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Slime Rancher - Справочник Ранчера</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: #FFF5E6;
+            color: #3D2C2E;
+        }
+
+        /* Slime Rancher Color Palette */
+        .bg-primary-pink { background-color: #FF8BA7; }
+        .text-primary-pink { color: #FF8BA7; }
+        .bg-secondary-cyan { background-color: #A0E7E5; }
+        .text-secondary-cyan { color: #00B4D8; }
+        .bg-accent-yellow { background-color: #FAFAD2; }
+        .bg-dark-brown { background-color: #5D4037; }
+        
+        .card-shadow {
+            box-shadow: 0 10px 25px -5px rgba(255, 139, 167, 0.3), 0 8px 10px -6px rgba(255, 139, 167, 0.1);
+        }
+
+        .blob-shape {
+            border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+            transition: all 0.5s ease;
+        }
+
+        .blob-shape:hover {
+            border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%;
+            transform: scale(1.05) rotate(2deg);
+        }
+
+        .btn-bounce {
+            transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .btn-bounce:hover {
+            transform: scale(1.05);
+        }
+
+        .btn-bounce:active {
+            transform: scale(0.95);
+        }
+
+        .slime-float {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+
+        /* Page switching with :target */
+        .page {
+            display: none;
+            min-height: 100vh;
+        }
+
+        .page:target {
+            display: block;
+        }
+
+        #page1:target ~ #page1 {
+            display: block;
+        }
+
+        /* Default show page1 */
+        #page1 {
+            display: block;
+        }
+
+        #page1:target {
+            display: block;
+        }
+
+        #page2:target ~ #page1 {
+            display: none;
+        }
+
+        .table-row {
+            transition: all 0.3s ease;
+        }
+
+        .table-row:hover {
+            background-color: #FFF5E6;
+            transform: translateX(5px);
+        }
+
+        .tip-card {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tip-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,139,167,0.1) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .tip-card:hover::before {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="overflow-x-hidden">
+
+    <!-- ==================== PAGE 1 ==================== -->
+    <div id="page1" class="page">
+        
+        <!-- Navigation -->
+        <nav class="fixed w-full z-50 bg-white/80 backdrop-blur-md border-b border-pink-100">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-between items-center h-20">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-10 h-10 bg-primary-pink rounded-full flex items-center justify-center text-white font-bold text-xl blob-shape">SR</div>
+                        <span class="font-black text-2xl tracking-tight text-gray-800">Slime<span class="text-primary-pink">Rancher</span></span>
+                    </div>
+                    <div class="hidden md:flex space-x-8">
+                        <a href="#page1" class="font-bold text-primary-pink">Главная</a>
+                        <a href="#page2" class="font-bold text-gray-600 hover:text-primary-pink transition-colors">Плорты и Советы</a>
+                    </div>
+                    <a href="#page2" class="bg-primary-pink text-white px-6 py-2 rounded-full font-bold shadow-lg btn-bounce hover:bg-pink-400 transition-colors inline-block">
+                        2 страница
+                    </a>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Hero Section -->
+        <header class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden">
+            <div class="absolute top-0 left-0 w-full h-full z-0 opacity-30">
+                <svg class="w-full h-full" viewBox="0 0 100 100" preserveAspectRatio="none">
+                    <path d="M0 100 C 20 0 50 0 100 100 Z" fill="#FF8BA7" />
+                </svg>
+            </div>
+            
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    <div class="space-y-8">
+                        <div class="inline-block bg-secondary-cyan/20 px-4 py-2 rounded-full text-teal-700 font-bold text-sm mb-4">
+                            Добро пожаловать на Дальний Диапазон!
+                        </div>
+                        <h1 class="text-5xl lg:text-7xl font-black leading-tight text-gray-900">
+                            Приключения <br>
+                            <span class="text-transparent bg-clip-text bg-gradient-to-r from-pink-500 to-orange-400">Безудержного Ранчера</span>
+                        </h1>
+                        <p class="text-xl text-gray-600 max-w-lg leading-relaxed">
+                            Исследуйте далекие планеты, собирайте слаймов и управляйте своим собственным ранчо в этой красочной приключенческой игре от первого лица.
+                        </p>
+                        <div class="flex flex-wrap gap-4">
+                            <a href="#page2" class="bg-primary-pink text-white px-8 py-4 rounded-2xl font-bold text-lg shadow-xl btn-bounce flex items-center gap-2">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                                </svg>
+                                2 страница
+                            </a>
+                            <button class="bg-white text-gray-700 border-2 border-gray-100 px-8 py-4 rounded-2xl font-bold text-lg shadow-lg btn-bounce hover:border-primary-pink hover:text-primary-pink transition-colors">
+                                Читать гид
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="relative flex justify-center lg:justify-end">
+                        <div class="absolute inset-0 bg-gradient-to-tr from-pink-200 to-cyan-200 rounded-full blur-3xl opacity-50 transform scale-90"></div>
+                        <div class="relative w-80 h-80 slime-float">
+                            <div class="absolute inset-0 bg-primary-pink rounded-[40%_60%_70%_30%/40%_50%_60%_50%] shadow-2xl flex items-center justify-center overflow-hidden border-4 border-white/30">
+                                <div class="absolute top-1/3 left-1/4 w-8 h-8 bg-black rounded-full opacity-80"></div>
+                                <div class="absolute top-1/3 right-1/4 w-8 h-8 bg-black rounded-full opacity-80"></div>
+                                <div class="absolute bottom-1/3 w-20 h-10 bg-black/20 rounded-full blur-sm"></div>
+                            </div>
+                            <div class="absolute -top-10 -right-10 w-20 h-20 bg-yellow-300 rounded-full opacity-80 animate-pulse"></div>
+                            <div class="absolute -bottom-5 -left-5 w-16 h-16 bg-cyan-300 rounded-full opacity-80 animate-bounce" style="animation-duration: 3s;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- CTA Section -->
+        <section class="py-20 bg-gradient-to-br from-pink-100 to-cyan-100">
+            <div class="max-w-4xl mx-auto px-4 text-center">
+                <h2 class="text-4xl font-black text-gray-800 mb-6">Готовы узнать секреты заработка?</h2>
+                <p class="text-lg text-gray-600 mb-8">Переходите на вторую страницу, чтобы узнать о лучших слаймах для заработка плортов и получить советы для первого прохождения.</p>
+                <a href="#page2" class="inline-block bg-primary-pink text-white px-10 py-5 rounded-2xl font-bold text-xl shadow-xl btn-bounce">
+                    Перейти на 2 страницу →
+                </a>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- ==================== PAGE 2 ==================== -->
+    <div id="page2" class="page">
+        
+        <!-- Navigation -->
+        <nav class="fixed w-full z-50 bg-white/80 backdrop-blur-md border-b border-pink-100">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-between items-center h-20">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-10 h-10 bg-primary-pink rounded-full flex items-center justify-center text-white font-bold text-xl blob-shape">SR</div>
+                        <span class="font-black text-2xl tracking-tight text-gray-800">Slime<span class="text-primary-pink">Rancher</span></span>
+                    </div>
+                    <div class="hidden md:flex space-x-8">
+                        <a href="#page1" class="font-bold text-gray-600 hover:text-primary-pink transition-colors">Главная</a>
+                        <a href="#page2" class="font-bold text-primary-pink">Плорты и Советы</a>
+                    </div>
+                    <a href="#page1" class="bg-secondary-cyan text-gray-800 px-6 py-2 rounded-full font-bold shadow-lg btn-bounce hover:bg-cyan-300 transition-colors inline-block">
+                        ← 1 страница
+                    </a>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Page 2 Header -->
+        <header class="pt-32 pb-12 bg-gradient-to-br from-pink-200 via-orange-100 to-cyan-200 relative overflow-hidden">
+            <div class="absolute top-20 right-10 w-32 h-32 bg-yellow-300 rounded-full opacity-40 blur-2xl"></div>
+            <div class="absolute bottom-10 left-10 w-40 h-40 bg-pink-400 rounded-full opacity-30 blur-2xl"></div>
+            
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="text-center space-y-4">
+                    <div class="inline-block bg-white/70 backdrop-blur-sm px-4 py-2 rounded-full text-pink-600 font-bold text-sm">
+                        Страница 2 из 2
+                    </div>
+                    <h1 class="text-5xl lg:text-6xl font-black text-gray-900">
+                        Заводка <span class="text-primary-pink">Плортов</span><br>и Советы Ранчера
+                    </h1>
+                    <p class="text-xl text-gray-700 max-w-2xl mx-auto">
+                        Лучшие слаймы для заработка, история, рекорды, любимые моменты и советы по первому прохождению.
+                    </p>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Formula Section -->
+        <section class="py-16 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="bg-gradient-to-r from-pink-500 to-orange-400 rounded-3xl p-10 text-white text-center shadow-2xl">
+                    <h2 class="text-3xl font-black mb-4">💰 Основная Формула Заработка</h2>
+                    <div class="flex flex-wrap items-center justify-center gap-4 text-2xl font-bold">
+                        <span class="bg-white/20 px-6 py-3 rounded-2xl backdrop-blur-sm">Апро</span>
+                        <span class="text-4xl">+</span>
+                        <span class="bg-white/20 px-6 py-3 rounded-2xl backdrop-blur-sm">Любимая Еда</span>
+                        <span class="text-4xl">=</span>
+                        <span class="bg-yellow-300 text-gray-800 px-6 py-3 rounded-2xl">Двойные Плорты! 💎</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Best Slimes Table -->
+        <section class="py-16 bg-accent-yellow/30">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 class="text-4xl font-black text-gray-800 mb-3">🏆 Лучшие Слаймы для Заработка</h2>
+                    <p class="text-lg text-gray-600">Топ комбинаций для максимальной прибыли</p>
+                </div>
+
+                <div class="bg-white rounded-3xl shadow-xl overflow-hidden">
+                    <!-- Table Header -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 bg-gradient-to-r from-primary-pink to-orange-400 text-white">
+                        <div class="p-6 font-black text-xl flex items-center gap-2">
+                            <span class="text-2xl">🎯</span> Слайм
+                        </div>
+                        <div class="p-6 font-black text-xl flex items-center gap-2">
+                            <span class="text-2xl">⭐</span> Почему выгоден
+                        </div>
+                    </div>
+
+                    <!-- Table Rows -->
+                    <div class="divide-y divide-gray-100">
+                        <div class="table-row grid grid-cols-1 md:grid-cols-2 p-6 items-center">
+                            <div class="flex items-center gap-4 mb-3 md:mb-0">
+                                <div class="w-14 h-14 bg-gradient-to-br from-purple-500 to-blue-600 rounded-full flex items-center justify-center text-2xl shadow-lg">
+                                    🐱
+                                </div>
+                                <div>
+                                    <h3 class="font-black text-xl text-gray-800">Phosphor Tabby</h3>
+                                    <p class="text-sm text-gray-500">Фосфорный Табби</p>
+                                </div>
+                            </div>
+                            <p class="text-gray-700">Апро с любимой едой, даёт <span class="font-bold text-primary-pink">двойные плорты</span>.</p>
+                        </div>
+
+                        <div class="table-row grid grid-cols-1 md:grid-cols-2 p-6 items-center">
+                            <div class="flex items-center gap-4 mb-3 md:mb-0">
+                                <div class="w-14 h-14 bg-gradient-to-br from-yellow-400 to-orange-500 rounded-full flex items-center justify-center text-2xl shadow-lg">
+                                    🍯
+                                </div>
+                                <div>
+                                    <h3 class="font-black text-xl text-gray-800">Honey Hunter</h3>
+                                    <p class="text-sm text-gray-500">Медовый Охотник</p>
+                                </div>
+                            </div>
+                            <p class="text-gray-700">Апро с любимой едой, даёт <span class="font-bold text-primary-pink">двойные плорты</span>.</p>
+                        </div>
+
+                        <div class="table-row grid grid-cols-1 md:grid-cols-2 p-6 items-center">
+                            <div class="flex items-center gap-4 mb-3 md:mb-0">
+                                <div class="w-14 h-14 bg-gradient-to-br from-indigo-500 to-purple-700 rounded-full flex items-center justify-center text-2xl shadow-lg">
+                                    ⚡
+                                </div>
+                                <div>
+                                    <h3 class="font-black text-xl text-gray-800">Saber Quantum</h3>
+                                    <p class="text-sm text-gray-500">Сабер Квантум</p>
+                                </div>
+                            </div>
+                            <p class="text-gray-700">Апро с любимой едой, даёт <span class="font-bold text-primary-pink">двойные плорты</span>.</p>
+                        </div>
+
+                        <div class="table-row grid grid-cols-1 md:grid-cols-2 p-6 items-center bg-pink-50">
+                            <div class="flex items-center gap-4 mb-3 md:mb-0">
+                                <div class="w-14 h-14 bg-gradient-to-br from-pink-400 via-cyan-400 to-green-400 rounded-full flex items-center justify-center text-2xl shadow-lg">
+                                    💫
+                                </div>
+                                <div>
+                                    <h3 class="font-black text-xl text-gray-800">Honey-Crystal/Mosaic-Tangle</h3>
+                                    <p class="text-sm text-gray-500">Комбо-слаймы</p>
+                                </div>
+                            </div>
+                            <p class="text-gray-700">Апро с любимой едой, даёт <span class="font-bold text-primary-pink">двойные плорты</span>.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tips Section -->
+        <section class="py-16 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 class="text-4xl font-black text-gray-800 mb-3">💡 Советы для Первого Прохождения</h2>
+                    <p class="text-lg text-gray-600">Всё в одной цепочке: неск, бирюза и кораллы</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="tip-card bg-gradient-to-br from-blue-50 to-cyan-50 rounded-3xl p-8 border-2 border-cyan-200 card-shadow">
+                        <div class="w-16 h-16 bg-cyan-400 rounded-2xl flex items-center justify-center mb-6 text-3xl shadow-lg">📜</div>
+                        <h3 class="text-2xl font-black text-gray-800 mb-3">История</h3>
+                        <p class="text-gray-600 leading-relaxed">
+                            Изучайте лор мира через записки и находки. Каждый уголок Дальнего Диапазона хранит свои секреты.
+                        </p>
+                    </div>
+
+                    <div class="tip-card bg-gradient-to-br from-pink-50 to-orange-50 rounded-3xl p-8 border-2 border-pink-200 card-shadow">
+                        <div class="w-16 h-16 bg-primary-pink rounded-2xl flex items-center justify-center mb-6 text-3xl shadow-lg">🏆</div>
+                        <h3 class="text-2xl font-black text-gray-800 mb-3">Рекорды</h3>
+                        <p class="text-gray-600 leading-relaxed">
+                            Ставьте цели по заработку плортов, коллекционированию слаймов и исследованию локаций.
+                        </p>
+                    </div>
+
+                    <div class="tip-card bg-gradient-to-br from-yellow-50 to-amber-50 rounded-3xl p-8 border-2 border-yellow-200 card-shadow">
+                        <div class="w-16 h-16 bg-yellow-400 rounded-2xl flex items-center justify-center mb-6 text-3xl shadow-lg">💰</div>
+                        <h3 class="text-2xl font-black text-gray-800 mb-3">Заработок</h3>
+                        <p class="text-gray-600 leading-relaxed">
+                            Используйте формулу Апро + Любимая Еда для получения двойных плортов и быстрого обогащения.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Final CTA -->
+        <section class="py-20 bg-gradient-to-br from-pink-500 via-orange-400 to-yellow-400 relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-full h-full opacity-20">
+                <div class="absolute top-10 left-10 w-40 h-40 bg-white rounded-full blur-3xl"></div>
+                <div class="absolute bottom-10 right-10 w-60 h-60 bg-white rounded-full blur-3xl"></div>
+            </div>
+            
+            <div class="max-w-4xl mx-auto px-4 text-center relative z-10">
+                <h2 class="text-5xl font-black text-white mb-6">🌟 Задержитесь в мире Slime Rancher 1!</h2>
+                <p class="text-xl text-white/90 mb-10 max-w-2xl mx-auto">
+                    История, рекорды, любимые моменты, заработок и советы по первой части — всё в единой цепочке неск, бирюзы и кораллов.
+                </p>
+                <a href="#page1" class="inline-block bg-white text-primary-pink px-10 py-5 rounded-2xl font-black text-xl shadow-2xl btn-bounce hover:bg-gray-50 transition-colors">
+                    ← Вернуться на главную
+                </a>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="bg-dark-brown text-white py-10">
+            <div class="max-w-7xl mx-auto px-4 text-center">
+                <p class="text-gray-400">&copy; 2026 Slime Rancher Fan Site. Design inspired by Monomi Park.</p>
+            </div>
+        </footer>
+
+    </div>
+
+</body>
+</html>
